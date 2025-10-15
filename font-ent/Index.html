@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AT Shop AI Assistant — 2025</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <!-- Marked.js -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="Style.css">
+</head>
+
+<body class="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)]">
+
+  <!-- ================= HEADER ================= -->
+  <header class="glass sticky top-0 z-40 backdrop-blur-md border-b border-[var(--border)]">
+    <div class="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
+      
+      <!-- Left: Logo + Name -->
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-full bg-indigo-500/30 border border-indigo-300/20 grid place-items-center shadow-[0_0_18px_rgba(99,102,241,.6)]">
+          <i data-lucide="bot" class="w-5 h-5 text-indigo-300"></i>
+        </div>
+        <div>
+          <h1 class="font-semibold text-base tracking-tight leading-tight">AT Shop Vietnam</h1>
+          <p class="text-xs text-indigo-300">AI Assistant 2025 🤖</p>
+        </div>
+      </div>
+
+      <!-- Right: Mode & Menu -->
+      <div class="flex items-center gap-2">
+        <nav class="hidden md:flex gap-2 overflow-x-auto pr-2">
+          <button class="chip text-xs px-3 py-1.5" data-action="💻 Laptop & PC">💻 Laptop</button>
+          <button class="chip text-xs px-3 py-1.5" data-action="📱 Smartphone">📱 Phone</button>
+          <button class="chip text-xs px-3 py-1.5" data-action="🎧 Tai nghe & Phụ kiện">🎧 Phụ kiện</button>
+          <button class="chip text-xs px-3 py-1.5" data-action="⌚ Đồng hồ thông minh">⌚ Watch</button>
+          <button class="chip text-xs px-3 py-1.5" data-action="🏠 Thiết bị nhà thông minh">🏠 SmartHome</button>
+          <button class="chip text-xs px-3 py-1.5" data-action="🔥 Sản phẩm hot">🔥 Hot</button>
+        </nav>
+        <button id="themeToggle" class="chip flex items-center gap-1 px-3 py-1.5 rounded-full">
+          <i data-lucide="moon" class="w-4 h-4"></i><span>Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN ================= -->
+  <main class="max-w-6xl w-full mx-auto flex-1 grid grid-rows-[1fr_auto] gap-3 px-3 md:px-4 mt-3">
+
+    <!-- 💬 Chat Section -->
+    <section id="chatBody" class="glass rounded-2xl p-4 overflow-y-auto min-h-[55vh] max-h-[75vh] scroll-smooth">
+      <div class="chat-message bot animate__animated animate__fadeInUp">
+        <div class="w-8 h-8 rounded-full bg-indigo-500/30 border border-indigo-300/30 flex items-center justify-center shrink-0">
+          <i data-lucide="bot" class="w-4 h-4 text-indigo-300"></i>
+        </div>
+        <div class="bubble bot ml-3">
+          <p class="text-indigo-300 text-xs mb-1 flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-3 h-3"></i> Xin chào!
+          </p>
+          <div class="msg">
+            Tôi là <b>AI Assistant của AT Shop Vietnam</b> 🤖<br/>
+            Mình có thể giúp bạn <b>tư vấn sản phẩm</b> hoặc <b>ghi nhận thông tin liên hệ</b> để đội ngũ hỗ trợ bạn nhanh nhất nhé 💬
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🧾 Input Section -->
+    <section class="glass rounded-2xl p-2 mb-4 border border-[var(--border)]">
+      <div class="flex items-end gap-2">
+        <textarea id="userInput"
+          rows="1"
+          placeholder="Nhập tin nhắn và nhấn Enter..."
+          class="flex-1 resize-none bg-transparent text-sm md:text-base leading-6 p-3 outline-none placeholder:text-slate-400"></textarea>
+        <button id="btnSend"
+          class="px-5 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 transition shadow-[var(--glow)] text-white text-sm md:text-base font-medium">
+          Gửi
+        </button>
+      </div>
+      <div class="flex items-center justify-between mt-2 text-xs text-slate-400">
+        <div class="flex items-center gap-2">
+          <button id="btnCustomer" class="chip px-2 py-1 rounded-full">📇 Nhập thông tin</button>
+          <button id="btnClear" class="chip px-2 py-1 rounded-full">🧹 Xóa hội thoại</button>
+        </div>
+        <div class="opacity-70">Nhấn <b>Enter</b> để gửi • <b>Shift+Enter</b> xuống dòng</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= CUSTOMER MODAL ================= -->
+  <div id="customerModal" class="fixed inset-0 hidden items-center justify-center z-50">
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="relative glass rounded-2xl w-[90%] max-w-md p-6 animate__animated animate__zoomIn shadow-2xl">
+      <button class="absolute right-3 top-3 text-slate-300 hover:text-white" onclick="closeCustomerModal()">
+        <i data-lucide='x' class='w-5 h-5'></i>
+      </button>
+      <h3 class="text-lg font-semibold mb-4 text-indigo-300 flex items-center gap-2">
+        <i data-lucide="user-plus" class="w-5 h-5"></i> Thông tin khách hàng
+      </h3>
+      <div class="space-y-3">
+        <input id="cus_name" class="w-full glass rounded-xl px-3 py-2" placeholder="Họ và tên"/>
+        <input id="cus_phone" class="w-full glass rounded-xl px-3 py-2" placeholder="Số điện thoại (10-11 số)"/>
+        <input id="cus_email" class="w-full glass rounded-xl px-3 py-2" placeholder="Email (tùy chọn)"/>
+        <input id="cus_address" class="w-full glass rounded-xl px-3 py-2" placeholder="Địa chỉ"/>
+        <button class="w-full bg-indigo-500 hover:bg-indigo-400 text-white rounded-xl py-2.5 transition" onclick="submitCustomerForm()">💾 Lưu thông tin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CONSULTATION MODAL ================= -->
+  <div id="consultModal" class="fixed inset-0 hidden items-center justify-center z-50">
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="relative glass rounded-2xl w-[90%] max-w-md p-6 animate__animated animate__zoomIn shadow-2xl">
+      <button class="absolute right-3 top-3 text-slate-300 hover:text-white" onclick="closeConsultForm()">
+        <i data-lucide='x' class='w-5 h-5'></i>
+      </button>
+      <h3 class="text-lg font-semibold mb-4 text-indigo-300 flex items-center gap-2">
+        <i data-lucide="calendar-clock" class="w-5 h-5"></i> Đặt lịch tư vấn
+      </h3>
+      <div class="space-y-3">
+        <input id="cs_name" class="w-full glass rounded-xl px-3 py-2" placeholder="Họ và tên">
+        <input id="cs_phone" class="w-full glass rounded-xl px-3 py-2" placeholder="Số điện thoại">
+        <input id="cs_email" class="w-full glass rounded-xl px-3 py-2" placeholder="Email (tùy chọn)">
+        <input id="cs_time" type="datetime-local" class="w-full glass rounded-xl px-3 py-2">
+        <textarea id="cs_note" rows="2" class="w-full glass rounded-xl px-3 py-2" placeholder="Nội dung tư vấn (tùy chọn)"></textarea>
+        <button class="w-full bg-indigo-500 hover:bg-indigo-400 transition text-white rounded-xl py-2.5" onclick="submitConsultForm()">📩 Gửi lịch tư vấn</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script src="script.js"></script>
+</body>
+</html>

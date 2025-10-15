@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AT Shop Admin Panel</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="StyleAdmin.css">
+</head>
+
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-indigo-600 px-6 py-4 flex justify-between items-center shadow-lg">
+    <h1 class="text-xl font-semibold flex items-center gap-2">
+      <i data-lucide="settings" class="w-5 h-5"></i> AT Shop Admin
+    </h1>
+    <button id="btnRefresh" class="bg-indigo-500 hover:bg-indigo-400 text-white px-4 py-2 rounded-lg shadow">🔄 Làm mới</button>
+  </header>
+
+  <!-- Main content -->
+  <main class="flex-1 grid grid-cols-1 md:grid-cols-3 gap-6 p-6">
+    
+    <!-- Customer list -->
+    <section class="glass p-5 rounded-2xl border border-slate-700">
+      <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">
+        <i data-lucide="users" class="w-5 h-5"></i> Danh sách khách hàng
+      </h2>
+      <table class="w-full text-sm border-collapse">
+        <thead>
+          <tr class="bg-slate-800 text-slate-300">
+            <th class="p-2 text-left">Tên</th>
+            <th class="p-2 text-left">SĐT</th>
+            <th class="p-2 text-left">Địa chỉ</th>
+            <th class="p-2">Hành động</th>
+          </tr>
+        </thead>
+        <tbody id="customerList"></tbody>
+      </table>
+    </section>
+
+    <!-- Order list -->
+<section class="glass p-5 rounded-2xl border border-slate-700">
+  <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">
+    <i data-lucide="shopping-bag" class="w-5 h-5"></i> Danh sách đơn hàng
+  </h2>
+  <table class="w-full text-sm border-collapse">
+    <thead>
+      <tr class="bg-slate-800 text-slate-300">
+        <th class="p-2 text-left">Sản phẩm</th>
+        <th class="p-2 text-left">SL</th>
+        <th class="p-2 text-left">Khách hàng</th>
+        <th class="p-2 text-left">SĐT</th>
+        <th class="p-2">Hành động</th>
+      </tr>
+    </thead>
+    <tbody id="productList"></tbody>
+  </table>
+</section>
+
+    <!-- Consultation list -->
+    <section class="glass p-5 rounded-2xl border border-slate-700">
+      <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">
+        <i data-lucide="calendar" class="w-5 h-5"></i> Danh sách lịch tư vấn
+      </h2>
+      <table class="w-full text-sm border-collapse">
+        <thead>
+          <tr class="bg-slate-800 text-slate-300">
+            <th class="p-2 text-left">Tên KH</th>
+            <th class="p-2 text-left">SĐT</th>
+            <th class="p-2 text-left">Email</th>
+            <th class="p-2 text-left">Thời gian</th>
+            <th class="p-2">Hành động</th>
+          </tr>
+        </thead>
+        <tbody id="consultationList"></tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <script src="Adminscript.js"></script>
+</body>
+</html>

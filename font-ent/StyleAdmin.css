@@ -1,0 +1,17 @@
+body {
+  background: radial-gradient(circle at 30% 20%, rgba(79,70,229,0.15), transparent),
+              radial-gradient(circle at 90% 10%, rgba(37,99,235,0.12), transparent),
+              #0f172a;
+}
+
+.glass {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(8px);
+}
+
+button {
+  transition: 0.25s;
+}
+button:hover {
+  transform: translateY(-2px);
+}
